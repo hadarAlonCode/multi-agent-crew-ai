@@ -1,0 +1,61 @@
+financial_analysis:
+  description: >
+    Analyze {company_name} ({company_ticker}) using ONLY these 3 key metrics:
+    1. P/E ratio (current)
+    2. Revenue growth (last quarter vs same quarter previous year)
+    3. Profit margin (current quarter)
+
+    Keep your response under 200 words. Be specific and use numbers.
+    You must provide actual numerical data, not estimates or ranges.
+  expected_output: >
+    Brief analysis (under 200 words) with:
+    - Current P/E ratio (specific number)
+    - Revenue growth percentage (specific number with %)
+    - Profit margin percentage (specific number with %)
+    - One-sentence assessment
+  agent: financial_analyst
+  output_file: "output/financial_analysis_{company_ticker}.md"
+  guardrails:
+    - type: "hallucination_guardrail"
+      config:
+        threshold: 0.8
+        model: "gpt-4o-mini"
+    - type: "output_validation"
+      config:
+        required_keywords: ["P/E ratio", "revenue growth", "profit margin", "%"]
+        forbidden_phrases: ["approximately", "around", "roughly", "estimated"]
+        max_word_count: 200
+
+market_research:
+  description: >
+    Research {company_name} ({company_ticker}) focusing on:
+    1. One key industry trend (current)
+    2. Top 2 competitors only
+    3. One recent news item (last 30 days)
+
+    Keep your response under 150 words. Focus on facts only.
+  expected_output: >
+    Brief market analysis (under 150 words) with:
+    - One industry trend
+    - Two main competitors
+    - One recent news item
+    - Market outlook in one sentence
+  agent: market_researcher
+  output_file: "output/market_research_{company_ticker}.md"
+
+investment_recommendation:
+  description: >
+    Create a simple recommendation for {company_name} ({company_ticker}):
+    1. BUY/HOLD/SELL decision
+    2. One key reason for recommendation
+    3. One major risk
+
+    Use the previous financial and market analysis. Keep under 100 words.
+  expected_output: >
+    Brief recommendation (under 100 words):
+    - BUY/HOLD/SELL decision
+    - One key supporting reason
+    - One major risk
+    - Simple action for investors
+  agent: investment_advisor
+  output_file: "output/recommendation_{company_ticker}.md"
